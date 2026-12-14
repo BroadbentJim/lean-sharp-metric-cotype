@@ -68,3 +68,12 @@ theorem long_eq (f : (Fin n → ZMod m) → X) :
     Nat.cast_pow, ← Finset.sum_div]
 
 end PaperCheck
+
+#check SharpMetricCotype.theorem2
+#check SharpMetricCotype.theorem2_real
+#print axioms SharpMetricCotype.Lower.one_radius
+#print axioms SharpMetricCotype.Lower.integrated
+#print axioms SharpMetricCotype.Lower.W_cotype
+#print axioms SharpMetricCotype.Lower.universal
+#print axioms SharpMetricCotype.theorem2
+#print axioms SharpMetricCotype.theorem2_real
