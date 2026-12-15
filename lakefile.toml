@@ -1,5 +1,5 @@
 name = "sharpMetricCotype"
-version = "0.1.0"
+version = "2.0.0"
 defaultTargets = ["SharpMetricCotype"]
 
 [[require]]
@@ -9,4 +9,4 @@ rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
 
 [[lean_lib]]
 name = "SharpMetricCotype"
-roots = ["SharpMetricCotype", "Statement"]
+roots = ["SharpMetricCotype", "Statement", "SharpMetricCotype.Book.Audit"]

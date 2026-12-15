@@ -10,7 +10,7 @@ open Finset Enflo
 open scoped BigOperators
 variable {q : ℝ} {n : ℕ}
 
-theorem weighted_dual (hq : 2 < q) (a : Fin n → ℝ) (ha : ∀ i, 0 ≤ a i)
+theorem weighted_dual_ge_two (hq : 2 ≤ q) (a : Fin n → ℝ) (ha : ∀ i, 0 ≤ a i)
     {B : ℝ} (hB : 0 ≤ B) (h : ∀ t : Fin n → ℝ, (∀ i, 0 ≤ t i) →
       ∑ i, t i ^ 2 = 1 → ∑ i, t i ^ (1+(1-2/q)) * a i ≤ B) :
     (∑ i, a i ^ q) ^ (1/q) ≤ B := by
@@ -46,7 +46,13 @@ theorem weighted_dual (hq : 2 < q) (a : Fin n → ℝ) (ha : ∀ i, 0 ≤ a i)
   have hv := h t ht (by simp_rw [he]; exact hs)
   simpa only [hw, ← sum_mul, hs, one_mul] using hv
 
-theorem jensen {ι : Type*} [Fintype ι] [Nonempty ι] (hq : 2 < q)
+theorem weighted_dual (hq : 2 < q) (a : Fin n → ℝ) (ha : ∀ i, 0 ≤ a i)
+    {B : ℝ} (hB : 0 ≤ B) (h : ∀ t : Fin n → ℝ, (∀ i, 0 ≤ t i) →
+      ∑ i, t i ^ 2 = 1 → ∑ i, t i ^ (1+(1-2/q)) * a i ≤ B) :
+    (∑ i, a i ^ q) ^ (1/q) ≤ B :=
+  weighted_dual_ge_two hq.le a ha hB h
+
+theorem jensen_ge_two {ι : Type*} [Fintype ι] [Nonempty ι] (hq : 2 ≤ q)
     (a : ι → ℝ) (ha : ∀ i, 0 ≤ a i) :
     (𝔼 i, a i) ≤ (𝔼 i, a i ^ q) ^ (1/q) := by
   have hq' : 0 < q := by linarith
@@ -60,6 +66,11 @@ theorem jensen {ι : Type*} [Fintype ι] [Nonempty ι] (hq : 2 < q)
     Real.div_rpow (sum_nonneg fun i _ => ha i) hh.le]
   rw [Real.rpow_sub_one hh.ne'] at hw
   exact (div_le_iff₀ (by positivity)).mpr (hw.trans_eq (by ring))
+
+theorem jensen {ι : Type*} [Fintype ι] [Nonempty ι] (hq : 2 < q)
+    (a : ι → ℝ) (ha : ∀ i, 0 ≤ a i) :
+    (𝔼 i, a i) ≤ (𝔼 i, a i ^ q) ^ (1/q) :=
+  jensen_ge_two hq.le a ha
 
 variable {S : Type*} [Fintype S] {d : S → S → ℝ}
 

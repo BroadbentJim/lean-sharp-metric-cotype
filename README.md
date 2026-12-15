@@ -1,4 +1,23 @@
-# The square-root exponent in metric cotype
+# Metric cotype at the square-root scale
+
+This repository contains the Lean proofs for two papers. The first determines the infimum of the universal scaling exponents. The second shows that the infimum is never attained.
+
+| Paper | Statements | Verification |
+| --- | --- | --- |
+| [The square-root exponent in metric cotype](https://hexagonmath.org/2612.02097v1) | [Theorems 1 and 2](Statement.lean) | [Audit](Audit.lean) |
+| Failure of the square-root scale in metric cotype | [Pointwise bounds](SharpMetricCotype/Book/Statement.lean) and [consequences](SharpMetricCotype/Book/Consequences.lean) | [Guide](Book-verification.md), [audit](SharpMetricCotype/Book/Audit.lean) and [dependency check](Trace.lean) |
+
+## Failure of the square-root scale in metric cotype
+
+For each real $q\ge2$ and $\beta>0$, a single separable real Banach space of Rademacher cotype $q$ forces
+
+$$
+\Gamma(1+M/\sqrt n)\gtrsim_{q,\beta}(\log n/\log\log n)^\beta
+$$
+
+for every sufficiently large dimension and every positive even side $M$ at which the metric cotype inequality holds with constant $\Gamma$. This holds for every probability distribution on ternary steps, including uniform signs. Start with `keep_the_noise` for the maps and `arbitrary_ternary_law` for the quantitative corollary. The [verification guide](Book-verification.md) explains where the proofs for $q=2$ and $q>2$ diverge and which estimates they share.
+
+## The square-root exponent in metric cotype
 
 Lean 4 formalisation of **Theorems 1 and 2** in *The square-root exponent in metric cotype*. Start with [Statement.lean](Statement.lean). Its theorem statements use ordinary sums, uniform expectations, Boolean signs and `ZMod`. They can be read without opening the proof modules.
 
@@ -35,6 +54,8 @@ Use [Elan](https://github.com/leanprover/elan) and Git. The project pins Lean `v
 lake exe cache get
 lake build
 lake env lean Audit.lean
+lake env lean SharpMetricCotype/Book/Audit.lean
+lake env lean Trace.lean
 ```
 
 The cache step downloads compiled Mathlib dependencies. All project proofs are built locally. The audit should report only `propext`, `Classical.choice` and `Quot.sound` for each audited theorem. To replay each proof module separately with Lean's kernel, run the following from the repository root in Bash.
