@@ -1,11 +1,22 @@
 # Metric cotype at the square-root scale
 
-This repository contains the Lean proofs for two papers. The first determines the infimum of the universal scaling exponents. The second shows that the infimum is never attained.
+This repository contains Lean proofs for three papers on metric cotype. They determine the infimum of the universal scaling exponents, show that it is never attained and quantify the cost of approaching it.
 
 | Paper | Statements | Verification |
 | --- | --- | --- |
 | [The square-root exponent in metric cotype](https://hexagonmath.org/2612.02097v1) | [Theorems 1 and 2](Statement.lean) | [Audit](Audit.lean) |
-| Failure of the square-root scale in metric cotype | [Pointwise bounds](SharpMetricCotype/Book/Statement.lean) and [consequences](SharpMetricCotype/Book/Consequences.lean) | [Guide](Book-verification.md), [audit](SharpMetricCotype/Book/Audit.lean) and [dependency check](Trace.lean) |
+| [Failure of the square-root scale in metric cotype](https://hexagonmath.org/2612.02361v1) | [Pointwise bounds](SharpMetricCotype/Book/Statement.lean) and [consequences](SharpMetricCotype/Book/Consequences.lean) | [Guide](Book-verification.md), [audit](SharpMetricCotype/Book/Audit.lean) and [dependency check](Trace.lean) |
+| The price of the square-root exponent in metric cotype | [Price bounds](SharpMetricCotype/Price/Statement.lean) and [single-space obstructions](SharpMetricCotype/Price/Laws.lean) | [Guide](Price-verification.md), [audit](SharpMetricCotype/Price/Audit.lean) and [dependency check](TracePrice.lean) |
+
+## The price of the square-root exponent in metric cotype
+
+At cotype two, put $p=\lceil1/(2\delta)\rceil$. For $C>\sqrt 2$ and $\delta>0$, [`Price.endpoint`](SharpMetricCotype/Price/Statement.lean) proves
+
+$$
+\frac{(C/\sqrt 2)^p}{44} \le G_{2,C}(\delta) \le 2e^3 C^p .
+$$
+
+[`Price.above_two`](SharpMetricCotype/Price/Statement.lean) bounds the lower and upper logarithmic exponents for $q>2$ and $C>2\sqrt e$. In both cases the side is common to all spaces in the cotype class. The [single-space theorems](SharpMetricCotype/Price/Laws.lean) choose a separable reflexive space before the excess exponent and a counterexample map before the ternary step law. [Fixed side bounds](SharpMetricCotype/Price/FixedSide.lean) give an explicit exponent for each prescribed metric constant. The [guide](Price-verification.md) also covers the inverse tradeoff and the estimates for a varying side.
 
 ## Failure of the square-root scale in metric cotype
 
@@ -56,6 +67,8 @@ lake build
 lake env lean Audit.lean
 lake env lean SharpMetricCotype/Book/Audit.lean
 lake env lean Trace.lean
+lake env lean SharpMetricCotype/Price/Audit.lean
+lake env lean TracePrice.lean
 ```
 
 The cache step downloads compiled Mathlib dependencies. All project proofs are built locally. The audit should report only `propext`, `Classical.choice` and `Quot.sound` for each audited theorem. To replay each proof module separately with Lean's kernel, run the following from the repository root in Bash.
